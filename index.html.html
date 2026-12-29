@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0A0D0B">
+    <title>دولاب الحظ - شركة زين لكافة خدمات الموبايل</title>
+
+    <!-- خط القاهرة العربي الاحترافي بأوزان واضحة لدقة 2K -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =====================================================================
+           الهوية البصرية الرسمية لشركة زين (دقة 2K — بدون أي أصفر أو ذهبي)
+           ===================================================================== */
+        :root {
+            --bg-carbon-1: #0A0D0B;
+            --bg-carbon-2: #121714;
+            --neon-1: #66EB00;
+            --neon-2: #4CD100;
+            --neon-3: #2F9E00;
+            --silver-1: #F0F4F1;
+            --silver-2: #C0CBC4;
+            --silver-3: #7E8C83;
+            --emerald-dark-1: #142419;
+            --emerald-dark-2: #1B2D22;
+            --emerald-dark-3: #101A14;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-carbon-1);
+            color: var(--silver-1);
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        /* خلفية كربونية مطفية محببة مع بقعة ضوء خضراء نيون خلف الدولاب */
+        body {
+            background-image:
+                radial-gradient(circle at 32% 50%, rgba(102, 235, 0, 0.14) 0%, rgba(47, 158, 0, 0.04) 38%, transparent 66%),
+                radial-gradient(circle at 80% 12%, rgba(102, 235, 0, 0.08) 0%, transparent 45%),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 5px),
+                repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.35) 0px, rgba(0, 0, 0, 0.35) 1px, transparent 1px, transparent 5px),
+                linear-gradient(165deg, #0A0D0B 0%, #121714 52%, #0A0D0B 100%);
+        }
+
+        /* السماح بالتحديد داخل حقول الإدخال فقط */
+        input, textarea {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* =====================================================================
+           تخطيط الكشك الذكي لشاشات التابلت 10 و 11 إنش (أفقي وعمودي بدون تمرير)
+           ===================================================================== */
+        .kiosk-shell {
+            height: 100dvh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 10;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        .kiosk-stage {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            max-width: 1680px;
+            margin: 0 auto;
+            display: grid;
+            align-items: center;
+            justify-items: center;
+            padding: 10px 20px;
+            gap: 18px;
+        }
+
+        /* الوضع الأفقي للتابلت (Landscape 2560x1600 / 2000x1200) */
+        @media (orientation: landscape) and (min-width: 850px) {
+            .kiosk-stage {
+                grid-template-columns: minmax(360px, 44%) minmax(420px, 56%);
+                padding: 12px 32px;
+                gap: 28px;
+            }
+            .info-column {
+                width: 100%;
+                max-width: 560px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: clamp(10px, 1.5dvh, 18px);
+                text-align: right;
+            }
+            .brand-header-block {
+                align-items: flex-start;
+                text-align: right;
+            }
+            .wheel-stage-size {
+                width: min(82dvh, 48vw);
+                height: min(82dvh, 48vw);
+            }
+        }
+
+        /* الوضع العمودي للتابلت (Portrait 1600x2560 / 1200x2000) والشاشات الأضيق */
+        @media (orientation: portrait), (max-width: 849px) {
+            body {
+                background-image:
+                    radial-gradient(circle at 50% 45%, rgba(102, 235, 0, 0.15) 0%, rgba(47, 158, 0, 0.04) 38%, transparent 66%),
+                    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 5px),
+                    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.35) 0px, rgba(0, 0, 0, 0.35) 1px, transparent 1px, transparent 5px),
+                    linear-gradient(180deg, #0A0D0B 0%, #121714 50%, #0A0D0B 100%);
+            }
+            .kiosk-stage {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+                padding: 8px 16px;
+                gap: 8px;
+            }
+            .info-column {
+                display: contents;
+            }
+            .brand-header-block {
+                order: 1;
+                align-items: center;
+                text-align: center;
+                width: 100%;
+            }
+            .wheel-column {
+                order: 2;
+            }
+            .control-card-wrap {
+                order: 3;
+                width: 100%;
+                max-width: 580px;
+            }
+            .wheel-stage-size {
+                width: min(46dvh, 84vw);
+                height: min(46dvh, 84vw);
+            }
+        }
+
+        /* العنوان ثلاثي الأبعاد بالفضي المعدني وتوهج أخضر نيون */
+        .hero-title-2k {
+            background: linear-gradient(180deg, #FFFFFF 0%, #E6EEE9 46%, #9EADA4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 24px rgba(102, 235, 0, 0.38));
+        }
+
+        /* شريط العرض النيون الأخضر */
+        .zain-ribbon {
+            background: linear-gradient(90deg, rgba(47, 158, 0, 0.25) 0%, #4CD100 18%, #66EB00 50%, #4CD100 82%, rgba(47, 158, 0, 0.25) 100%);
+            box-shadow: 0 0 28px rgba(102, 235, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            color: #061300;
+        }
+
+        /* بطاقة التحكم الزجاجية الكربونية */
+        .carbon-glass-card {
+            background: linear-gradient(160deg, rgba(20, 36, 25, 0.72) 0%, rgba(10, 13, 11, 0.94) 100%);
+            border: 1px solid rgba(192, 203, 196, 0.2);
+            border-top: 3px solid var(--neon-1);
+            box-shadow:
+                0 22px 55px rgba(0, 0, 0, 0.78),
+                0 0 32px rgba(102, 235, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+        }
+
+        /* الإطار الكرومي الداكن للدولاب */
+        .wheel-chrome-bezel {
+            background: conic-gradient(from 40deg, #252E28, #55635B, #171D1A, #6B7B72, #1D2520, #46534B, #252E28);
+            border: 2.5px solid rgba(192, 203, 196, 0.48);
+            box-shadow:
+                0 0 0 4px rgba(102, 235, 0, 0.16),
+                0 0 65px rgba(102, 235, 0, 0.26),
+                0 30px 70px rgba(0, 0, 0, 0.88),
+                inset 0 0 22px rgba(0, 0, 0, 0.92);
+        }
+
+        /* زر الدوران ثلاثي الأبعاد */
+        .btn-spin-3d {
+            background: linear-gradient(180deg, #7CFF1A 0%, #66EB00 45%, #4CD100 100%);
+            color: #051200;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow:
+                0 6px 0 #267A00,
+                0 12px 34px rgba(102, 235, 0, 0.46),
+                inset 0 1px 1px rgba(255, 255, 255, 0.78);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.18s ease;
+        }
+        .btn-spin-3d:hover:not(.is-spinning) {
+            filter: brightness(1.06);
+            box-shadow:
+                0 6px 0 #267A00,
+                0 16px 42px rgba(102, 235, 0, 0.62),
+                inset 0 1px 2px rgba(255, 255, 255, 0.88);
+        }
+        .btn-spin-3d:active:not(.is-spinning) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #267A00, 0 6px 18px rgba(102, 235, 0, 0.35);
+        }
+        .btn-spin-locked {
+            background: linear-gradient(180deg, #28332C 0%, #18201B 100%);
+            color: #93A399;
+            border: 1px solid rgba(192, 203, 196, 0.22);
+            box-shadow: 0 4px 0 #0D120F, 0 8px 20px rgba(0, 0, 0, 0.55);
+        }
+        .btn-spin-3d.is-spinning {
+            opacity: 0.62;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* حركة تكة المؤشر المعدني العلوي */
+        .pointer-wrapper {
+            transform-origin: 50% 18%;
+            transition: transform 0.055s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pointer-tick {
+            transform: translateX(-50%) rotate(-16deg) !important;
+        }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            16%, 48%, 80% { transform: translateX(-8px); }
+            32%, 64% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shakeX 0.42s ease-in-out;
+        }
+
+        @keyframes popModal {
+            0% { opacity: 0; transform: scale(0.88) translateY(14px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popModal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .logo-blend-screen {
+            mix-blend-mode: screen;
+        }
+
+        /* شريط التمرير داخل لوحة الإدارة */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 99px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(102, 235, 0, 0.48);
+            border-radius: 99px;
+        }
+
+        /* طباعة رسمية نظيفة للسجل */
+        @media print {
+            html, body {
+                height: auto !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+            }
+            body * {
+                visibility: hidden !important;
+            }
+            #printable-ledger, #printable-ledger * {
+                visibility: visible !important;
+            }
+            #printable-ledger {
+                position: fixed !important;
+                inset: 0 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 20px !important;
+                z-index: 99999 !important;
+                overflow: visible !important;
+            }
+            #printable-ledger table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+            #printable-ledger th, #printable-ledger td {
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+                padding: 8px 10px !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         العلامة المائية الخلفية لشعار شركة زين
+         ===================================================================== -->
+    <div class="fixed inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0">
+        <img id="watermark-img" src="" alt="" class="max-w-none select-none transition-all duration-300" style="opacity: 0.08; width: min(62vw, 560px); height: auto;">
+    </div>
+
+    <!-- كانفاس الاحتفال (الكونفيتي عالي السلاسة) -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- =====================================================================
+         أزرار التحكم الخفيفة للتابلت (الصوت + ملء الشاشة فقط — بدون زر إعدادات)
+         ===================================================================== -->
+    <div class="fixed top-3 left-3 z-30 flex items-center gap-2">
+        <button id="btn-sound" type="button" title="تفعيل / كتم الصوت"
+            class="w-11 h-11 rounded-2xl bg-[#121714]/80 hover:bg-[#66EB00]/20 border border-[#C0CBC4]/20 hover:border-[#66EB00]/60 text-[#F0F4F1] hover:text-[#66EB00] backdrop-blur-md flex items-center justify-center transition active:scale-95 shadow-lg">
+            <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            <svg id="icon-sound-off" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+            </svg>
+        </button>
+
+        <button id="btn-fullscreen" type="button" title="وضع ملء الشاشة"
+            class="w-11 h-11 rounded-2xl bg-[#121714]/80 hover:bg-[#66EB00]/20 border border-[#C0CBC4]/20 hover:border-[#66EB00]/60 text-[#F0F4F1] hover:text-[#66EB00] backdrop-blur-md flex items-center justify-center transition active:scale-95 shadow-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         هيكل الكشك الذكي (100dvh بدون تمرير — متجاوب للتابلت 10" و 11")
+         ===================================================================== -->
+    <div class="kiosk-shell">
+        <main class="kiosk-stage">
+
+            <!-- العمود الأيمن (في الأفقي) / الرأس والبطاقة (في العمودي) -->
+            <div class="info-column">
+
+                <!-- رأس الهوية البصرية -->
+                <header class="brand-header-block flex flex-col gap-2">
+                    <div class="inline-flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-[#121714]/80 border border-[#C0CBC4]/20 backdrop-blur-md shadow-xl">
+                        <img id="header-logo-img" src="" alt="شعار شركة زين" class="w-11 h-11 sm:w-13 sm:h-13 object-contain rounded-xl shrink-0">
+                        <div class="w-[2px] h-9 bg-gradient-to-b from-transparent via-[#66EB00] to-transparent shadow-[0_0_10px_#66EB00]"></div>
+                        <div class="text-right">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-sm sm:text-base lg:text-lg font-black text-[#F0F4F1]">شركة زين لكافة خدمات الموبايل</span>
+                                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-label="حساب رسمي موثق">
+                                    <circle cx="12" cy="12" r="10" fill="#1D9BF0"/>
+                                    <path d="M9.3 12.6l1.9 1.9 4.1-4.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-extrabold tracking-widest text-[#66EB00] block">ZAIN MOBILE SERVICES</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 justify-center lg:justify-start">
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black hero-title-2k leading-none">دولاب الحظ</h1>
+                        <span class="px-3 py-1 rounded-full bg-[#66EB00]/15 border border-[#66EB00]/45 text-[#66EB00] text-xs font-black">
+                            كل دورة رابحة 100%
+                        </span>
+                    </div>
+
+                    <div class="zain-ribbon px-5 py-1 rounded-full inline-flex items-center">
+                        <span class="text-xs sm:text-sm lg:text-base font-black tracking-wide">اشترِ أي موبايل.. واربح فوراً!</span>
+                    </div>
+                </header>
+
+                <!-- بطاقة إدخال الموبايل الإجبارية + زر الدوران -->
+                <section class="control-card-wrap">
+                    <div id="control-card" class="carbon-glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+
+                        <div class="space-y-1.5">
+                            <label for="phone-input" class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-[#F0F4F1]">
+                                <span>اسم وموديل الموبايل المشترى <span class="text-red-500">*</span></span>
+                                <span class="text-[11px] font-bold text-[#7E8C83]">إجباري لتفعيل الدولاب</span>
+                            </label>
+                            <div class="relative">
+                                <input id="phone-input" type="text" autocomplete="off"
+                                    placeholder="مثال: Samsung A55 أو TECNO Spark 40"
+                                    class="w-full px-4 py-3 pl-10 rounded-2xl bg-[#0A0D0B] border-2 border-[#C0CBC4]/25 text-[#F0F4F1] placeholder-[#7E8C83]/75 text-sm sm:text-base font-bold focus:outline-none focus:border-[#66EB00] transition-all">
+                                <button id="btn-clear-input" type="button" title="مسح"
+                                    class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-[#C0CBC4] text-xs font-bold flex items-center justify-center">
+                                    ✕
+                                </button>
+                            </div>
+                            <p id="phone-error" class="hidden text-xs font-extrabold text-red-400 bg-red-950/55 border border-red-500/45 rounded-xl px-3 py-1.5">
+                                ⚠️ يرجى كتابة اسم وموديل الموبايل المشترى أولاً لتفعيل دولاب الحظ
+                            </p>
+                        </div>
+
+                        <!-- شرائح الاختيار السريع للماركات الـ 6 -->
+                        <div class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2">
+                            <button type="button" data-brand="Samsung " class="brand-chip py-2 px-2 rounded-xl bg-white/[0.04] hover:bg-[#66EB00]/20 border border-[#C0CBC4]/18 hover:border-[#66EB00]/65 text-xs sm:text-sm font-extrabold text-[#F0F4F1] hover:text-[#66EB00] transition active:scale-95">Samsung</button>
+                            <button type="button" data-brand="TECNO " class="brand-chip py-2 px-2 rounded-xl bg-white/[0.04] hover:bg-[#66EB00]/20 border border-[#C0CBC4]/18 hover:border-[#66EB00]/65 text-xs sm:text-sm font-extrabold text-[#F0F4F1] hover:text-[#66EB00] transition active:scale-95">TECNO</button>
+                            <button type="button" data-brand="Infinix " class="brand-chip py-2 px-2 rounded-xl bg-white/[0.04] hover:bg-[#66EB00]/20 border border-[#C0CBC4]/18 hover:border-[#66EB00]/65 text-xs sm:text-sm font-extrabold text-[#F0F4F1] hover:text-[#66EB00] transition active:scale-95">Infinix</button>
+                            <button type="button" data-brand="Reekoo " class="brand-chip py-2 px-2 rounded-xl bg-white/[0.04] hover:bg-[#66EB00]/20 border border-[#C0CBC4]/18 hover:border-[#66EB00]/65 text-xs sm:text-sm font-extrabold text-[#F0F4F1] hover:text-[#66EB00] transition active:scale-95">Reekoo</button>
+                            <button type="button" data-brand="Realme " class="brand-chip py-2 px-2 rounded-xl bg-white/[0.04] hover:bg-[#66EB00]/20 border border-[#C0CBC4]/18 hover:border-[#66EB00]/65 text-xs sm:text-sm font-extrabold text-[#F0F4F1] hover:text-[#66EB00] transition active:scale-95">Realme</button>
+                            <button type="button" data-brand="ZTE " class="brand-chip py-2 px-2 rounded-xl bg-white/[0.04] hover:bg-[#66EB00]/20 border border-[#C0CBC4]/18 hover:border-[#66EB00]/65 text-xs sm:text-sm font-extrabold text-[#F0F4F1] hover:text-[#66EB00] transition active:scale-95">ZTE</button>
+                        </div>
+
+                        <!-- زر الدوران الرئيسي -->
+                        <button id="btn-spin" type="button"
+                            class="btn-spin-3d btn-spin-locked w-full py-3.5 px-6 rounded-2xl text-base sm:text-lg font-black tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                            <span id="btn-spin-text">🔒 أدر الدولاب واربح!</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- العمود الأيسر (في الأفقي) / الوسط (في العمودي): دولاب الحظ بدقة 2K -->
+            <div class="wheel-column flex items-center justify-center relative">
+                <div class="wheel-stage-size relative flex items-center justify-center">
+
+                    <!-- المؤشر المعدني العلوي (الساعة 12) -->
+                    <div id="wheel-pointer" class="pointer-wrapper absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none drop-shadow-[0_8px_18px_rgba(0,0,0,0.92)]">
+                        <svg width="46" height="56" viewBox="0 0 46 56" fill="none">
+                            <path d="M23 53L4 13C2.4 9.3 5.1 5 9.2 5H36.8C40.9 5 43.6 9.3 42 13L23 53Z" fill="url(#ptrSilver)" stroke="#F0F4F1" stroke-width="2.4"/>
+                            <path d="M23 44L10.5 15.5H35.5L23 44Z" fill="url(#ptrGreen)"/>
+                            <circle cx="23" cy="15.5" r="5" fill="#0A0D0B" stroke="#66EB00" stroke-width="2.2"/>
+                            <defs>
+                                <linearGradient id="ptrSilver" x1="23" y1="5" x2="23" y2="53" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#D7E0DA"/>
+                                    <stop offset="100%" stop-color="#28312C"/>
+                                </linearGradient>
+                                <linearGradient id="ptrGreen" x1="23" y1="15.5" x2="23" y2="44" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#66EB00"/>
+                                    <stop offset="100%" stop-color="#2F9E00"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- الإطار الكرومي الداكن + كانفاس 2K -->
+                    <div class="wheel-chrome-bezel relative w-full h-full rounded-full p-2.5 sm:p-3.5 flex items-center justify-center">
+                        <canvas id="wheel-canvas" class="w-full h-full rounded-full block cursor-pointer"></canvas>
+
+                        <!-- غطاء المركز (شعار زين) -->
+                        <button id="wheel-hub-btn" type="button" title="أدر الدولاب"
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[21%] h-[21%] rounded-full bg-[#0A0D0B] border-[3px] border-[#66EB00] shadow-[0_0_28px_rgba(102,235,0,0.6),inset_0_0_16px_rgba(0,0,0,0.95)] flex items-center justify-center overflow-hidden p-1.5 cursor-pointer hover:scale-105 active:scale-95 transition-transform z-10">
+                            <img id="hub-logo-img" src="" alt="زين" class="w-full h-full object-contain rounded-full">
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- =====================================================================
+             الشريط السفلي الرسمي + بوابة الإدارة المخفية (كلمة "الحقوق" فقط)
+             ===================================================================== -->
+        <footer class="w-full py-2.5 px-4 border-t border-[#66EB00]/25 bg-gradient-to-r from-[#0A0D0B] via-[#101D14] to-[#0A0D0B] shrink-0">
+            <div class="max-w-5xl mx-auto flex items-center justify-center gap-2 text-center">
+                <span class="text-xs sm:text-sm font-extrabold text-[#C0CBC4]">
+                    جميع <span id="adminTrigger" style="cursor: default;">الحقوق</span> محفوظة لدى شركة زين لكافة خدمات الموبايل
+                </span>
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" aria-label="توثيق رسمي">
+                    <circle cx="12" cy="12" r="10" fill="#1D9BF0"/>
+                    <path d="M9.3 12.6l1.9 1.9 4.1-4.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =====================================================================
+         نافذة الاحتفال بالفوز (Winner Celebration Overlay)
+         ===================================================================== -->
+    <div id="win-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="animate-pop w-full max-w-md carbon-glass-card border-[#66EB00]/75 rounded-3xl p-6 sm:p-7 text-center space-y-5 relative overflow-hidden">
+            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-44 bg-[#66EB00]/30 blur-3xl pointer-events-none"></div>
+
+            <div class="relative mx-auto w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#F0F4F1] border-4 border-[#66EB00] shadow-[0_0_48px_rgba(102,235,0,0.58)] flex items-center justify-center p-3">
+                <img id="win-prize-img" src="" alt="الجائزة الرابحة" class="w-full h-full object-contain rounded-full">
+            </div>
+
+            <div class="space-y-1.5">
+                <h2 class="text-3xl sm:text-4xl font-black text-[#F0F4F1]">🎉 مبارك الفوز! 🎉</h2>
+                <p id="win-prize-title" class="text-2xl sm:text-3xl font-black text-[#66EB00] drop-shadow-[0_0_18px_rgba(102,235,0,0.55)]"></p>
+                <div class="inline-flex items-center justify-center gap-1.5 pt-1">
+                    <span class="text-xs sm:text-sm font-bold text-[#C0CBC4]">مقدمة من شركة زين لكافة خدمات الموبايل</span>
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" fill="#1D9BF0"/>
+                        <path d="M9.3 12.6l1.9 1.9 4.1-4.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#66EB00]/15 border border-[#66EB00]/45 text-sm font-extrabold text-[#F0F4F1]">
+                <span>📱 عن شراء موبايل:</span>
+                <span id="win-phone-badge" class="text-[#66EB00]"></span>
+            </div>
+
+            <button id="btn-next-customer" type="button"
+                class="btn-spin-3d w-full py-3.5 px-6 rounded-2xl text-base sm:text-lg font-black cursor-pointer">
+                تأكيد واستقبال الزبون التالي
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         نافذة قفل الإدارة المخفية (PIN: 71309948)
+         ===================================================================== -->
+    <div id="passcode-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/88 backdrop-blur-md">
+        <div id="passcode-card" class="animate-pop w-full max-w-sm carbon-glass-card border-[#66EB00]/55 rounded-3xl p-6 text-center space-y-4">
+            <div class="space-y-1">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-[#66EB00]/15 border border-[#66EB00]/45 flex items-center justify-center text-2xl mb-1">🔐</div>
+                <h3 class="text-lg font-black text-[#F0F4F1]">بوابة الإدارة المخفية</h3>
+                <p class="text-xs font-bold text-[#7E8C83]">أدخل رمز الإدارة السري للمتابعة</p>
+            </div>
+
+            <div id="pin-dots" class="flex items-center justify-center gap-2 py-1" dir="ltr">
+                <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/10 border border-[#7E8C83]/60 transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/10 border border-[#7E8C83]/60 transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/10 border border-[#7E8C83]/60 transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/10 border border-[#7E8C83]/60 transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/10 border border-[#7E8C83]/60 transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/10 border border-[#7E8C83]/60 transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/10 border border-[#7E8C83]/60 transition-all"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/10 border border-[#7E8C83]/60 transition-all"></span>
+            </div>
+
+            <p id="pin-error" class="hidden text-xs font-extrabold text-red-400">⚠️ رمز الإدارة غير صحيح، حاول مجدداً</p>
+
+            <div class="grid grid-cols-3 gap-2.5" dir="ltr">
+                <button type="button" data-digit="1" class="pin-key py-3 rounded-xl bg-white/5 hover:bg-[#66EB00]/20 border border-white/10 text-white font-black text-lg active:scale-95 transition">1</button>
+                <button type="button" data-digit="2" class="pin-key py-3 rounded-xl bg-white/5 hover:bg-[#66EB00]/20 border border-white/10 text-white font-black text-lg active:scale-95 transition">2</button>
+                <button type="button" data-digit="3" class="pin-key py-3 rounded-xl bg-white/5 hover:bg-[#66EB00]/20 border border-white/10 text-white font-black text-lg active:scale-95 transition">3</button>
+                <button type="button" data-digit="4" class="pin-key py-3 rounded-xl bg-white/5 hover:bg-[#66EB00]/20 border border-white/10 text-white font-black text-lg active:scale-95 transition">4</button>
+                <button type="button" data-digit="5" class="pin-key py-3 rounded-xl bg-white/5 hover:bg-[#66EB00]/20 border border-white/10 text-white font-black text-lg active:scale-95 transition">5</button>
+                <button type="button" data-digit="6" class="pin-key py-3 rounded-xl bg-white/5 hover:bg-[#66EB00]/20 border border-white/10 text-white font-black text-lg active:scale-95 transition">6</button>
+                <button type="button" data-digit="7" class="pin-key py-3 rounded-xl bg-white/5 hover:bg-[#66EB00]/20 border border-white/10 text-white font-black text-lg active:scale-95 transition">7</button>
+                <button type="button" data-digit="8" class="pin-key py-3 rounded-xl bg-white/5 hover:bg-[#66EB00]/20 border border-white/10 text-white font-black text-lg active:scale-95 transition">8</button>
+                <button type="button" data-digit="9" class="pin-key py-3 rounded-xl bg-white/5 hover:bg-[#66EB00]/20 border border-white/10 text-white font-black text-lg active:scale-95 transition">9</button>
+                <button type="button" id="pin-clear" class="py-3 rounded-xl bg-red-500/15 hover:bg-red-500/30 border border-red-500/30 text-red-300 font-extrabold text-xs active:scale-95 transition">مسح</button>
+                <button type="button" data-digit="0" class="pin-key py-3 rounded-xl bg-white/5 hover:bg-[#66EB00]/20 border border-white/10 text-white font-black text-lg active:scale-95 transition">0</button>
+                <button type="button" id="pin-back" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[#C0CBC4] font-black text-base active:scale-95 transition">⌫</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button id="pin-submit" type="button" class="btn-spin-3d py-2.5 rounded-xl font-black text-sm">دخول</button>
+                <button id="pin-cancel" type="button" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-[#C0CBC4] font-bold text-sm transition">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         لوحة الإدارة المخفية (3 تبويبات + تخزين IndexedDB عالي الدقة)
+         ===================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/90 backdrop-blur-sm">
+        <div class="w-full max-w-4xl max-h-[92dvh] bg-[#0E1310] border border-[#C0CBC4]/22 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-black/45">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-[#66EB00]/15 border border-[#66EB00]/45 flex items-center justify-center text-lg">🛡️</span>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-[#F0F4F1]">لوحة الإدارة المخفية — شركة زين (2K)</h3>
+                        <p class="text-[11px] font-bold text-[#7E8C83]">حفظ دائم عبر IndexedDB للصور عالية الدقة وسجل الأرباح</p>
+                    </div>
+                </div>
+                <button id="btn-close-admin" type="button"
+                    class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-[#C0CBC4] font-black flex items-center justify-center transition">
+                    ✕
+                </button>
+            </div>
+
+            <div class="px-4 pt-3 pb-2.5 border-b border-white/10 flex gap-2 overflow-x-auto">
+                <button type="button" data-tab="ledger"
+                    class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#66EB00] text-[#051200] transition whitespace-nowrap flex items-center gap-1.5">
+                    <span>سجل الأرباح والموبايلات</span>
+                    <span id="badge-ledger-count" class="px-2 py-0.5 rounded-full bg-black/25 text-white text-[11px]">0</span>
+                </button>
+                <button type="button" data-tab="branding"
+                    class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white/5 text-[#C0CBC4] hover:bg-white/10 transition whitespace-nowrap">
+                    الشعار والخلفية
+                </button>
+                <button type="button" data-tab="prizes"
+                    class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white/5 text-[#C0CBC4] hover:bg-white/10 transition whitespace-nowrap">
+                    صور وأسماء الجوائز
+                </button>
+            </div>
+
+            <div id="admin-toast" class="hidden mx-5 mt-3 px-4 py-2 rounded-xl bg-[#66EB00]/20 border border-[#66EB00]/50 text-[#66EB00] text-xs font-extrabold text-center"></div>
+
+            <div class="flex-1 overflow-y-auto custom-scroll p-4 sm:p-5">
+
+                <!-- 1. سجل الأرباح والموبايلات -->
+                <div id="tab-ledger" class="admin-panel space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="text-[11px] font-bold text-[#7E8C83] block">إجمالي السحوبات</span>
+                            <span id="stat-total" class="text-2xl font-black text-[#66EB00]">0</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="text-[11px] font-bold text-[#7E8C83] block">سحوبات اليوم</span>
+                            <span id="stat-today" class="text-2xl font-black text-[#F0F4F1]">0</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="text-[11px] font-bold text-[#7E8C83] block">أكثر جائزة تم ربحها</span>
+                            <span id="stat-top-prize" class="text-sm sm:text-base font-black text-[#C0CBC4] truncate block mt-1">—</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                        <input id="ledger-search" type="text" placeholder="بحث فوري باسم الموبايل أو الجائزة..."
+                            class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/55 border border-white/15 text-xs sm:text-sm font-bold text-white placeholder-[#7E8C83] focus:outline-none focus:border-[#66EB00]">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button id="btn-export-csv" type="button"
+                                class="px-3.5 py-2 rounded-xl bg-[#66EB00]/20 hover:bg-[#66EB00]/35 border border-[#66EB00]/50 text-[#66EB00] font-extrabold text-xs transition">
+                                تصدير إلى Excel (CSV)
+                            </button>
+                            <button id="btn-print-ledger" type="button"
+                                class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-extrabold text-xs transition">
+                                طباعة السجل
+                            </button>
+                            <button id="btn-clear-ledger" type="button"
+                                class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/30 border border-red-500/40 text-red-300 font-extrabold text-xs transition">
+                                مسح السجل
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="clear-confirm-box" class="hidden p-3.5 rounded-2xl bg-red-950/60 border border-red-500/50 flex flex-wrap items-center justify-between gap-3">
+                        <span id="clear-confirm-msg" class="text-xs font-extrabold text-red-200">تأكيد 1/2: هل تريد مسح جميع السجلات الدائمة؟</span>
+                        <div class="flex gap-2">
+                            <button id="btn-confirm-clear" type="button" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold">نعم، متابعة</button>
+                            <button id="btn-cancel-clear" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold">إلغاء</button>
+                        </div>
+                    </div>
+
+                    <div id="printable-ledger" class="rounded-2xl border border-white/10 overflow-hidden bg-black/45">
+                        <div class="hidden print:block text-center pb-3 mb-3 border-b border-slate-300">
+                            <h2 class="text-xl font-black">سجل الأرباح والموبايلات — شركة زين لكافة خدمات الموبايل</h2>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right text-xs sm:text-sm">
+                                <thead class="bg-white/5 text-[#C0CBC4] font-extrabold border-b border-white/10">
+                                    <tr>
+                                        <th class="py-3 px-3">#</th>
+                                        <th class="py-3 px-3">الموبايل المشترى</th>
+                                        <th class="py-3 px-3">الجائزة الرابحة</th>
+                                        <th class="py-3 px-3">التاريخ والوقت</th>
+                                        <th class="py-3 px-3 text-center no-print">إجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ledger-tbody" class="divide-y divide-white/5 text-[#F0F4F1] font-semibold"></tbody>
+                            </table>
+                        </div>
+                        <div id="ledger-empty" class="py-10 text-center text-[#7E8C83] font-bold text-sm">
+                            لا توجد عمليات سحب مسجلة حتى الآن.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. الشعار والخلفية -->
+                <div id="tab-branding" class="admin-panel hidden space-y-5">
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h4 class="text-sm font-black text-[#F0F4F1]">شعار شركة زين (حفظ بدقة عالية)</h4>
+                                <p class="text-xs text-[#7E8C83] font-semibold">يظهر في الرأس ومركز الدولاب والعلامة المائية الخلفية</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="px-4 py-2 rounded-xl bg-[#66EB00] text-[#051200] font-black text-xs cursor-pointer hover:brightness-110 transition">
+                                    رفع شعار الشركة
+                                    <input id="input-logo-file" type="file" accept="image/*" class="hidden">
+                                </label>
+                                <button id="btn-reset-logo" type="button"
+                                    class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#C0CBC4] font-bold text-xs transition">
+                                    استعادة الافتراضي
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-black/40 border border-white/10">
+                            <div>
+                                <span class="text-xs sm:text-sm font-extrabold text-[#F0F4F1] block">دمج الخلفية السوداء (Screen Blend)</span>
+                                <span class="text-[11px] text-[#7E8C83]">مفعّل تلقائياً لإخفاء الخلفية الداكنة للشعارات المرفوعة بسلاسة</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button id="btn-blend-screen" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition">مفعّل (Screen)</button>
+                                <button id="btn-blend-normal" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition">عادي (Normal)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+                        <h4 class="text-sm font-black text-[#F0F4F1]">إعدادات العلامة المائية الخلفية</h4>
+
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-bold text-[#C0CBC4]">
+                                <span>شفافية العلامة المائية</span>
+                                <span id="label-wm-opacity">8%</span>
+                            </div>
+                            <input id="slider-wm-opacity" type="range" min="0" max="45" value="8" class="w-full accent-[#66EB00] cursor-pointer">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-bold text-[#C0CBC4]">
+                                <span>حجم العلامة المائية</span>
+                                <span id="label-wm-size">62%</span>
+                            </div>
+                            <input id="slider-wm-size" type="range" min="30" max="95" value="62" class="w-full accent-[#66EB00] cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. صور وأسماء الجوائز -->
+                <div id="tab-prizes" class="admin-panel hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-xs font-bold text-[#7E8C83]">عدّل اسم أي جائزة أو ارفع صورة منتج عالية الدقة (تُحفظ في IndexedDB وتُعرض فوراً على دولاب 2K).</p>
+                        <button id="btn-reset-prizes" type="button"
+                            class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#C0CBC4] font-extrabold text-xs transition">
+                            استعادة جميع الافتراضيات
+                        </button>
+                    </div>
+                    <div id="prizes-editor-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         البرمجة الكاملة لتطبيق 2K (IndexedDB + 2048px Canvas + Physics)
+         ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ---------------------------------------------------------------
+               1. الثوابت وطبقة التخزين المزدوجة (IndexedDB + localStorage)
+               --------------------------------------------------------------- */
+            const ADMIN_PASSCODE = '71309948';
+            const DB_NAME = 'ZainWheel2K_DB';
+            const STORE_NAME = 'kv_store';
+            const KEYS = {
+                LEDGER: 'zain_2k_ledger',
+                PRIZES: 'zain_2k_prizes',
+                BRANDING: 'zain_2k_branding'
+            };
+
+            let idb = null;
+
+            function openIDB() {
+                return new Promise((resolve) => {
+                    try {
+                        const req = indexedDB.open(DB_NAME, 1);
+                        req.onupgradeneeded = (e) => {
+                            const db = e.target.result;
+                            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                                db.createObjectStore(STORE_NAME);
+                            }
+                        };
+                        req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
+                        req.onerror = () => resolve(null);
+                    } catch (e) {
+                        resolve(null);
+                    }
+                });
+            }
+
+            function dbGet(key, fallback) {
+                return new Promise((resolve) => {
+                    if (idb) {
+                        try {
+                            const tx = idb.transaction(STORE_NAME, 'readonly');
+                            const req = tx.objectStore(STORE_NAME).get(key);
+                            req.onsuccess = () => {
+                                if (req.result !== undefined) resolve(req.result);
+                                else resolve(lsGet(key, fallback));
+                            };
+                            req.onerror = () => resolve(lsGet(key, fallback));
+                            return;
+                        } catch (e) {}
+                    }
+                    resolve(lsGet(key, fallback));
+                });
+            }
+
+            function dbSet(key, val) {
+                // حفظ احتياطي في localStorage (للبيانات الخفيفة مثل السجل)
+                try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+                // حفظ رئيسي بدقة عالية في IndexedDB
+                if (idb) {
+                    try {
+                        const tx = idb.transaction(STORE_NAME, 'readwrite');
+                        tx.objectStore(STORE_NAME).put(val, key);
+                    } catch (e) {}
+                }
+            }
+
+            function lsGet(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
+            function svgToDataUrl(svg) {
+                return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+            }
+
+            /* ---------------------------------------------------------------
+               2. شعار زين الافتراضي + 10 رسوم SVG عالية التفصيل لدقة 2K
+               --------------------------------------------------------------- */
+            const DEFAULT_ZAIN_LOGO = svgToDataUrl(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260">
+                    <defs>
+                        <linearGradient id="neonZ" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#7CFF1A"/>
+                            <stop offset="55%" stop-color="#66EB00"/>
+                            <stop offset="100%" stop-color="#2F9E00"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="78" y="16" width="84" height="136" rx="16" fill="none" stroke="url(#neonZ)" stroke-width="7.5"/>
+                    <line x1="106" y1="30" x2="134" y2="30" stroke="#7CFF1A" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M26 84 C62 32, 160 30, 214 52 C166 44, 78 52, 40 94 Z" fill="url(#neonZ)"/>
+                    <path d="M214 88 C178 142, 80 144, 26 122 C74 130, 162 122, 200 78 Z" fill="url(#neonZ)"/>
+                    <text x="120" y="102" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-weight="900" font-size="44" fill="url(#neonZ)">زين</text>
+                    <text x="120" y="186" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-weight="800" font-size="30" fill="#F0F4F1" letter-spacing="2">zain</text>
+                    <text x="120" y="236" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-weight="900" font-size="48" fill="url(#neonZ)">زين</text>
+                </svg>
+            `);
+
+            const DEFAULT_PRODUCT_SVGS = {
+                holder: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="bg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4DF"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#bg)"/><rect x="52" y="20" width="56" height="78" rx="10" fill="#121714" stroke="#4CD100" stroke-width="4"/><rect x="58" y="28" width="44" height="62" rx="5" fill="#66EB00" opacity="0.2"/><path d="M36 52h16M108 52h16" stroke="#121714" stroke-width="9" stroke-linecap="round"/><path d="M80 98v22M52 128h56c0-9-13-14-28-14s-28 5-28 14z" fill="#121714"/></svg>`),
+                usb: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="bg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4DF"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#bg)"/><path d="M48 118 C48 80, 112 80, 112 52" fill="none" stroke="#121714" stroke-width="10" stroke-linecap="round"/><rect x="36" y="106" width="24" height="24" rx="5" fill="#4CD100"/><rect x="42" y="128" width="12" height="10" rx="2" fill="#7E8C83"/><rect x="100" y="30" width="24" height="28" rx="4" fill="#121714"/><rect x="105" y="14" width="14" height="16" rx="2" fill="#C0CBC4" stroke="#121714" stroke-width="2.5"/></svg>`),
+                earbuds: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="bg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4DF"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#bg)"/><rect x="34" y="58" width="92" height="66" rx="24" fill="#121714" stroke="#66EB00" stroke-width="4.5"/><line x1="34" y1="82" x2="126" y2="82" stroke="#66EB00" stroke-width="3"/><rect x="50" y="28" width="18" height="38" rx="9" fill="#FFFFFF" stroke="#121714" stroke-width="3.5"/><rect x="92" y="28" width="18" height="38" rx="9" fill="#FFFFFF" stroke="#121714" stroke-width="3.5"/><circle cx="80" cy="100" r="4.5" fill="#66EB00"/></svg>`),
+                powerbank: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="bg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4DF"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#bg)"/><rect x="40" y="22" width="80" height="114" rx="16" fill="#121714" stroke="#4CD100" stroke-width="4.5"/><path d="M84 44 L64 78 H80 L74 106 L100 70 H84 Z" fill="#66EB00"/><circle cx="62" cy="122" r="3.8" fill="#66EB00"/><circle cx="74" cy="122" r="3.8" fill="#66EB00"/><circle cx="86" cy="122" r="3.8" fill="#66EB00"/><circle cx="98" cy="122" r="3.8" fill="#7E8C83"/></svg>`),
+                case: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="bg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4DF"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#bg)"/><rect x="44" y="20" width="72" height="120" rx="16" fill="#142419" stroke="#66EB00" stroke-width="5"/><rect x="54" y="30" width="32" height="34" rx="8" fill="#0A0D0B" stroke="#C0CBC4" stroke-width="2.5"/><circle cx="64" cy="40" r="5" fill="#66EB00"/><circle cx="76" cy="54" r="5" fill="#66EB00"/><circle cx="76" cy="40" r="3" fill="#C0CBC4"/></svg>`),
+                samsung: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="bg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4DF"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#bg)"/><rect x="42" y="46" width="60" height="72" rx="12" fill="#FFFFFF" stroke="#121714" stroke-width="4.5"/><rect x="54" y="22" width="10" height="24" rx="4" fill="#7E8C83"/><rect x="80" y="22" width="10" height="24" rx="4" fill="#7E8C83"/><path d="M74 62 L60 84 H72 L68 102 L86 78 H74 Z" fill="#4CD100"/><path d="M102 82 H120 C128 82 128 118 112 118 H102" fill="none" stroke="#121714" stroke-width="6.5" stroke-linecap="round"/></svg>`),
+                stand: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="bg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4DF"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#bg)"/><path d="M44 128 H116 L94 106 H62 Z" fill="#121714"/><line x1="80" y1="108" x2="80" y2="72" stroke="#4CD100" stroke-width="9" stroke-linecap="round"/><rect x="52" y="22" width="56" height="74" rx="9" fill="#121714" stroke="#66EB00" stroke-width="4.5"/><rect x="60" y="32" width="40" height="54" rx="4" fill="#66EB00" opacity="0.24"/></svg>`),
+                fastcharger: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="bg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4DF"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#bg)"/><rect x="34" y="46" width="60" height="68" rx="12" fill="#121714" stroke="#66EB00" stroke-width="4.5"/><rect x="46" y="24" width="10" height="22" rx="4" fill="#7E8C83"/><rect x="72" y="24" width="10" height="22" rx="4" fill="#7E8C83"/><path d="M68 60 L54 82 H66 L62 100 L80 76 H68 Z" fill="#66EB00"/><path d="M94 80 H116 C126 80 126 114 110 114 H98" fill="none" stroke="#4CD100" stroke-width="7.5" stroke-linecap="round"/></svg>`),
+                typec: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="bg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4DF"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#bg)"/><path d="M40 112 C40 66, 120 94, 120 48" fill="none" stroke="#121714" stroke-width="10" stroke-linecap="round" stroke-dasharray="8 4"/><rect x="28" y="106" width="22" height="22" rx="5" fill="#4CD100"/><rect x="34" y="128" width="10" height="12" rx="4" fill="#C0CBC4" stroke="#121714" stroke-width="2"/><rect x="110" y="32" width="22" height="22" rx="5" fill="#4CD100"/><rect x="116" y="18" width="10" height="14" rx="4" fill="#C0CBC4" stroke="#121714" stroke-width="2"/></svg>`),
+                wired: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="bg" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE4DF"/></radialGradient></defs><circle cx="80" cy="80" r="76" fill="url(#bg)"/><path d="M50 50 C50 88, 80 88, 80 118 M110 50 C110 88, 80 88, 80 118" fill="none" stroke="#121714" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="48" r="14" fill="#121714" stroke="#66EB00" stroke-width="4.5"/><circle cx="110" cy="48" r="14" fill="#121714" stroke="#66EB00" stroke-width="4.5"/><rect x="74" y="114" width="12" height="18" rx="3" fill="#4CD100"/><line x1="80" y1="132" x2="80" y2="144" stroke="#7E8C83" stroke-width="4" stroke-linecap="round"/></svg>`)
+            };
+
+            const DEFAULT_PRIZES = [
+                { id: 'holder', name: 'هولدر موبايل', customImg: '' },
+                { id: 'usb', name: 'وصلة USB', customImg: '' },
+                { id: 'earbuds', name: 'سماعات لاسلكية', customImg: '' },
+                { id: 'powerbank', name: 'باور بانك', customImg: '' },
+                { id: 'case', name: 'كفر موبايل', customImg: '' },
+                { id: 'samsung', name: 'شاحن سامسونج', customImg: '' },
+                { id: 'stand', name: 'قاعدة موبايل', customImg: '' },
+                { id: 'fastcharger', name: 'شاحن سريع', customImg: '' },
+                { id: 'typec', name: 'وصلة تايب سي', customImg: '' },
+                { id: 'wired', name: 'سماعة سلكية', customImg: '' }
+            ];
+
+            // ألوان الشرائح العشر المتناغمة (صفر أصفر أو ذهبي)
+            const SLICE_COLORS = [
+                '#101A14', '#2F9E00',
+                '#142419', '#1F6E14',
+                '#1B2D22', '#2F9E00',
+                '#101A14', '#1F6E14',
+                '#142419', '#1B2D22'
+            ];
+
+            /* ---------------------------------------------------------------
+               3. حالة التطبيق
+               --------------------------------------------------------------- */
+            let prizes = DEFAULT_PRIZES.map(p => ({ ...p }));
+            let ledger = [];
+            let branding = {
+                customLogo: '',
+                screenBlend: true,
+                wmOpacity: 8,
+                wmSize: 62
+            };
+
+            let soundEnabled = true;
+            let isSpinning = false;
+            let currentAngle = 0;
+            let ledPhase = 0;
+            const loadedImages = new Map();
+
+            /* ---------------------------------------------------------------
+               4. عناصر DOM
+               --------------------------------------------------------------- */
+            const wheelCanvas = document.getElementById('wheel-canvas');
+            const wheelCtx = wheelCanvas.getContext('2d', { alpha: true });
+            const wheelPointer = document.getElementById('wheel-pointer');
+            const confettiCanvas = document.getElementById('confetti-canvas');
+            const confettiCtx = confettiCanvas.getContext('2d');
+
+            const watermarkImg = document.getElementById('watermark-img');
+            const headerLogoImg = document.getElementById('header-logo-img');
+            const hubLogoImg = document.getElementById('hub-logo-img');
+
+            const controlCard = document.getElementById('control-card');
+            const phoneInput = document.getElementById('phone-input');
+            const phoneError = document.getElementById('phone-error');
+            const btnClearInput = document.getElementById('btn-clear-input');
+            const btnSpin = document.getElementById('btn-spin');
+            const btnSpinText = document.getElementById('btn-spin-text');
+            const wheelHubBtn = document.getElementById('wheel-hub-btn');
+
+            const btnSound = document.getElementById('btn-sound');
+            const iconSoundOn = document.getElementById('icon-sound-on');
+            const iconSoundOff = document.getElementById('icon-sound-off');
+            const btnFullscreen = document.getElementById('btn-fullscreen');
+
+            const winModal = document.getElementById('win-modal');
+            const winPrizeImg = document.getElementById('win-prize-img');
+            const winPrizeTitle = document.getElementById('win-prize-title');
+            const winPhoneBadge = document.getElementById('win-phone-badge');
+            const btnNextCustomer = document.getElementById('btn-next-customer');
+
+            const adminTrigger = document.getElementById('adminTrigger');
+            const passcodeModal = document.getElementById('passcode-modal');
+            const passcodeCard = document.getElementById('passcode-card');
+            const pinDots = document.querySelectorAll('.pin-dot');
+            const pinError = document.getElementById('pin-error');
+            const pinClear = document.getElementById('pin-clear');
+            const pinBack = document.getElementById('pin-back');
+            const pinSubmit = document.getElementById('pin-submit');
+            const pinCancel = document.getElementById('pin-cancel');
+
+            const adminModal = document.getElementById('admin-modal');
+            const btnCloseAdmin = document.getElementById('btn-close-admin');
+            const adminToast = document.getElementById('admin-toast');
+
+            const badgeLedgerCount = document.getElementById('badge-ledger-count');
+            const statTotal = document.getElementById('stat-total');
+            const statToday = document.getElementById('stat-today');
+            const statTopPrize = document.getElementById('stat-top-prize');
+            const ledgerSearch = document.getElementById('ledger-search');
+            const ledgerTbody = document.getElementById('ledger-tbody');
+            const ledgerEmpty = document.getElementById('ledger-empty');
+            const btnExportCsv = document.getElementById('btn-export-csv');
+            const btnPrintLedger = document.getElementById('btn-print-ledger');
+            const btnClearLedger = document.getElementById('btn-clear-ledger');
+            const clearConfirmBox = document.getElementById('clear-confirm-box');
+            const clearConfirmMsg = document.getElementById('clear-confirm-msg');
+            const btnConfirmClear = document.getElementById('btn-confirm-clear');
+            const btnCancelClear = document.getElementById('btn-cancel-clear');
+
+            const inputLogoFile = document.getElementById('input-logo-file');
+            const btnResetLogo = document.getElementById('btn-reset-logo');
+            const btnBlendScreen = document.getElementById('btn-blend-screen');
+            const btnBlendNormal = document.getElementById('btn-blend-normal');
+            const sliderWmOpacity = document.getElementById('slider-wm-opacity');
+            const labelWmOpacity = document.getElementById('label-wm-opacity');
+            const sliderWmSize = document.getElementById('slider-wm-size');
+            const labelWmSize = document.getElementById('label-wm-size');
+
+            const prizesEditorGrid = document.getElementById('prizes-editor-grid');
+            const btnResetPrizes = document.getElementById('btn-reset-prizes');
+
+            /* ---------------------------------------------------------------
+               5. المؤثرات الصوتية عبر Web Audio API
+               --------------------------------------------------------------- */
+            let audioCtx = null;
+            function ensureAudio() {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+            }
+
+            function playTickSound() {
+                if (!soundEnabled) return;
+                try {
+                    ensureAudio();
+                    if (!audioCtx) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(820, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.032);
+                    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.038);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.04);
+                } catch (e) {}
+            }
+
+            function playErrorBuzz() {
+                if (!soundEnabled) return;
+                try {
+                    ensureAudio();
+                    if (!audioCtx) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(125, audioCtx.currentTime + 0.18);
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.22);
+                } catch (e) {}
+            }
+
+            function playWinFanfare() {
+                if (!soundEnabled) return;
+                try {
+                    ensureAudio();
+                    if (!audioCtx) return;
+                    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+                    notes.forEach((freq, idx) => {
+                        const t = audioCtx.currentTime + idx * 0.1;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, t);
+                        gain.gain.setValueAtTime(0.001, t);
+                        gain.gain.linearRampToValueAtTime(0.18, t + 0.025);
+                        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(t);
+                        osc.stop(t + 0.48);
+                    });
+                } catch (e) {}
+            }
+
+            /* ---------------------------------------------------------------
+               6. إدارة الصور والشعار بدقة 2K
+               --------------------------------------------------------------- */
+            function getPrizeImgSrc(prize) {
+                return prize.customImg || DEFAULT_PRODUCT_SVGS[prize.id] || DEFAULT_PRODUCT_SVGS.holder;
+            }
+
+            function preloadPrizeImages(callback) {
+                let remaining = prizes.length;
+                prizes.forEach(prize => {
+                    const img = new Image();
+                    img.onload = () => {
+                        loadedImages.set(prize.id, img);
+                        remaining--;
+                        if (remaining <= 0 && callback) callback();
+                    };
+                    img.onerror = () => {
+                        remaining--;
+                        if (remaining <= 0 && callback) callback();
+                    };
+                    img.src = getPrizeImgSrc(prize);
+                });
+            }
+
+            function processUploadedImage(file, maxDim, callback) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                            else { w = Math.round(w * maxDim / h); h = maxDim; }
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.imageSmoothingEnabled = true;
+                        ctx.imageSmoothingQuality = 'high';
+                        ctx.drawImage(img, 0, 0, w, h);
+                        callback(canvas.toDataURL('image/png'));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function applyBranding() {
+                const logoSrc = branding.customLogo || DEFAULT_ZAIN_LOGO;
+                headerLogoImg.src = logoSrc;
+                hubLogoImg.src = logoSrc;
+                watermarkImg.src = logoSrc;
+
+                const useScreen = !!branding.screenBlend && !!branding.customLogo;
+                headerLogoImg.classList.toggle('logo-blend-screen', useScreen);
+                hubLogoImg.classList.toggle('logo-blend-screen', useScreen);
+                watermarkImg.classList.toggle('logo-blend-screen', useScreen);
+
+                watermarkImg.style.opacity = (branding.wmOpacity / 100).toFixed(2);
+                watermarkImg.style.width = `min(${branding.wmSize}vw, ${Math.round(branding.wmSize * 9)}px)`;
+
+                btnBlendScreen.className = branding.screenBlend
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#66EB00] text-[#051200] transition'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white/10 text-[#C0CBC4] hover:bg-white/20 transition';
+                btnBlendNormal.className = !branding.screenBlend
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#66EB00] text-[#051200] transition'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white/10 text-[#C0CBC4] hover:bg-white/20 transition';
+
+                sliderWmOpacity.value = branding.wmOpacity;
+                labelWmOpacity.textContent = branding.wmOpacity + '%';
+                sliderWmSize.value = branding.wmSize;
+                labelWmSize.textContent = branding.wmSize + '%';
+            }
+
+            /* ---------------------------------------------------------------
+               7. محرك رسم الدولاب بدقة 2K حقيقية (2048x2048 داخلياً)
+               --------------------------------------------------------------- */
+            const CANVAS_2K = 2048;
+
+            function initWheel2KCanvas() {
+                wheelCanvas.width = CANVAS_2K;
+                wheelCanvas.height = CANVAS_2K;
+                wheelCtx.imageSmoothingEnabled = true;
+                wheelCtx.imageSmoothingQuality = 'high';
+                drawWheel();
+            }
+
+            function drawWheel() {
+                const size = CANVAS_2K;
+                const cx = size / 2;
+                const cy = size / 2;
+                const outerR = size / 2 - 14;
+                const wheelR = outerR - 66;
+                const count = prizes.length;
+                const sliceArc = (Math.PI * 2) / count;
+
+                wheelCtx.clearRect(0, 0, size, size);
+
+                // 1. الإطار الكربوني الداكن مع لمبات LED النيون/البيضاء
+                wheelCtx.beginPath();
+                wheelCtx.arc(cx, cy, outerR, 0, Math.PI * 2);
+                wheelCtx.fillStyle = '#0A0D0B';
+                wheelCtx.fill();
+                wheelCtx.lineWidth = 8;
+                wheelCtx.strokeStyle = 'rgba(192, 203, 196, 0.45)';
+                wheelCtx.stroke();
+
+                const ledCount = 30;
+                for (let i = 0; i < ledCount; i++) {
+                    const a = (i / ledCount) * Math.PI * 2;
+                    const lx = cx + Math.cos(a) * (outerR - 33);
+                    const ly = cy + Math.sin(a) * (outerR - 33);
+                    const isLit = (i + ledPhase) % 2 === 0;
+                    wheelCtx.beginPath();
+                    wheelCtx.arc(lx, ly, isLit ? 15 : 10, 0, Math.PI * 2);
+                    wheelCtx.fillStyle = isLit ? (i % 4 === 0 ? '#F0F4F1' : '#66EB00') : '#243028';
+                    if (isLit) {
+                        wheelCtx.shadowColor = '#66EB00';
+                        wheelCtx.shadowBlur = 28;
+                    } else {
+                        wheelCtx.shadowBlur = 0;
+                    }
+                    wheelCtx.fill();
+                }
+                wheelCtx.shadowBlur = 0;
+
+                // 2. رسم الشرائح العشر بدقة 2K
+                for (let i = 0; i < count; i++) {
+                    const startA = currentAngle + i * sliceArc;
+                    const endA = startA + sliceArc;
+                    const midA = startA + sliceArc / 2;
+
+                    wheelCtx.beginPath();
+                    wheelCtx.moveTo(cx, cy);
+                    wheelCtx.arc(cx, cy, wheelR, startA, endA);
+                    wheelCtx.closePath();
+                    wheelCtx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+                    wheelCtx.fill();
+
+                    // فواصل فضية حادة
+                    wheelCtx.lineWidth = 7;
+                    wheelCtx.strokeStyle = 'rgba(192, 203, 196, 0.42)';
+                    wheelCtx.stroke();
+
+                    wheelCtx.save();
+                    wheelCtx.translate(cx, cy);
+                    wheelCtx.rotate(midA);
+
+                    // النص العربي فائق الوضوح
+                    wheelCtx.font = '900 66px Cairo, sans-serif';
+                    wheelCtx.fillStyle = '#F0F4F1';
+                    wheelCtx.textAlign = 'right';
+                    wheelCtx.textBaseline = 'middle';
+                    wheelCtx.shadowColor = 'rgba(0, 0, 0, 0.92)';
+                    wheelCtx.shadowBlur = 16;
+                    wheelCtx.fillText(prizes[i].name, wheelR - 36, 0);
+                    wheelCtx.shadowBlur = 0;
+
+                    // صورة المنتج الدائرية في الوسط بدقة 2K
+                    const img = loadedImages.get(prizes[i].id);
+                    const imgSize = 196;
+                    const imgDist = wheelR * 0.45;
+                    if (img) {
+                        wheelCtx.save();
+                        wheelCtx.translate(imgDist, 0);
+                        wheelCtx.rotate(-midA);
+
+                        wheelCtx.beginPath();
+                        wheelCtx.arc(0, 0, imgSize / 2 + 10, 0, Math.PI * 2);
+                        wheelCtx.fillStyle = 'rgba(102, 235, 0, 0.25)';
+                        wheelCtx.fill();
+
+                        wheelCtx.beginPath();
+                        wheelCtx.arc(0, 0, imgSize / 2, 0, Math.PI * 2);
+                        wheelCtx.closePath();
+                        wheelCtx.fillStyle = '#F0F4F1';
+                        wheelCtx.fill();
+                        wheelCtx.lineWidth = 8;
+                        wheelCtx.strokeStyle = '#66EB00';
+                        wheelCtx.stroke();
+                        wheelCtx.clip();
+                        wheelCtx.drawImage(img, -imgSize / 2, -imgSize / 2, imgSize, imgSize);
+                        wheelCtx.restore();
+                    }
+
+                    wheelCtx.restore();
+                }
+
+                // 3. حلقة الحدود الداخلية النيون
+                wheelCtx.beginPath();
+                wheelCtx.arc(cx, cy, wheelR, 0, Math.PI * 2);
+                wheelCtx.lineWidth = 12;
+                wheelCtx.strokeStyle = '#66EB00';
+                wheelCtx.stroke();
+            }
+
+            setInterval(() => {
+                ledPhase = (ledPhase + 1) % 2;
+                if (!isSpinning) drawWheel();
+            }, 520);
+
+            /* ---------------------------------------------------------------
+               8. التحقق الإجباري من اسم الموبايل + الدوران العادل 100% (6.2 ثانية)
+               --------------------------------------------------------------- */
+            function updateSpinButtonState() {
+                const valid = phoneInput.value.trim().length >= 2;
+                if (valid) {
+                    btnSpin.classList.remove('btn-spin-locked');
+                    btnSpinText.textContent = '🎯 أدر الدولاب واربح!';
+                } else {
+                    btnSpin.classList.add('btn-spin-locked');
+                    btnSpinText.textContent = '🔒 أدر الدولاب واربح!';
+                }
+            }
+
+            function validatePhoneInput() {
+                const val = phoneInput.value.trim();
+                if (val.length < 2) {
+                    playErrorBuzz();
+                    phoneError.classList.remove('hidden');
+                    phoneInput.classList.add('border-red-500', 'shadow-[0_0_16px_rgba(239,68,68,0.45)]');
+                    controlCard.classList.remove('animate-shake');
+                    void controlCard.offsetWidth;
+                    controlCard.classList.add('animate-shake');
+                    phoneInput.focus();
+                    return null;
+                }
+                phoneError.classList.add('hidden');
+                phoneInput.classList.remove('border-red-500', 'shadow-[0_0_16px_rgba(239,68,68,0.45)]');
+                return val;
+            }
+
+            function getSecureRandomIndex(max) {
+                const arr = new Uint32Array(1);
+                window.crypto.getRandomValues(arr);
+                return arr[0] % max;
+            }
+
+            let pointerTickTimer = null;
+            function triggerPointerTick() {
+                wheelPointer.classList.add('pointer-tick');
+                clearTimeout(pointerTickTimer);
+                pointerTickTimer = setTimeout(() => wheelPointer.classList.remove('pointer-tick'), 60);
+            }
+
+            function startSpin() {
+                if (isSpinning) return;
+                const phoneModel = validatePhoneInput();
+                if (!phoneModel) return;
+
+                isSpinning = true;
+                btnSpin.classList.add('is-spinning');
+                phoneInput.disabled = true;
+                ensureAudio();
+
+                const count = prizes.length;
+                const sliceArc = (Math.PI * 2) / count;
+                const winnerIndex = getSecureRandomIndex(count);
+
+                const pointerAngle = -Math.PI / 2;
+                const jitter = ((Math.random() * 0.5) - 0.25) * sliceArc;
+                const desiredMod = pointerAngle - (winnerIndex * sliceArc + sliceArc / 2) + jitter;
+
+                // 7 إلى 9 دورات كاملة خلال ~6.2 ثانية
+                const fullSpins = 7 + getSecureRandomIndex(3);
+                const currentMod = ((currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+                const targetMod = ((desiredMod % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+                let delta = targetMod - currentMod;
+                if (delta < 0) delta += Math.PI * 2;
+
+                const startAngle = currentAngle;
+                const totalDelta = fullSpins * Math.PI * 2 + delta;
+                const duration = 6200;
+                const startTime = performance.now();
+                let lastSliceCross = Math.floor((currentAngle - pointerAngle) / sliceArc);
+
+                function animate(now) {
+                    const elapsed = now - startTime;
+                    const t = Math.min(elapsed / duration, 1);
+                    const ease = 1 - Math.pow(1 - t, 5);
+                    currentAngle = startAngle + totalDelta * ease;
+
+                    const currentSliceCross = Math.floor((currentAngle - pointerAngle) / sliceArc);
+                    if (currentSliceCross !== lastSliceCross) {
+                        lastSliceCross = currentSliceCross;
+                        ledPhase = (ledPhase + 1) % 2;
+                        playTickSound();
+                        triggerPointerTick();
+                    }
+
+                    drawWheel();
+
+                    if (t < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        isSpinning = false;
+                        btnSpin.classList.remove('is-spinning');
+                        phoneInput.disabled = false;
+                        onSpinFinished(phoneModel, prizes[winnerIndex]);
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            /* ---------------------------------------------------------------
+               9. الاحتفال وحفظ السجل الدائم
+               --------------------------------------------------------------- */
+            function onSpinFinished(phoneModel, prize) {
+                const now = new Date();
+                const dd = String(now.getDate()).padStart(2, '0');
+                const mm = String(now.getMonth() + 1).padStart(2, '0');
+                const yyyy = now.getFullYear();
+                let h = now.getHours();
+                const min = String(now.getMinutes()).padStart(2, '0');
+                const ampm = h >= 12 ? 'م' : 'ص';
+                h = h % 12 || 12;
+
+                const record = {
+                    id: Date.now() + '_' + Math.floor(Math.random() * 1000),
+                    phone: phoneModel,
+                    prizeName: prize.name,
+                    prizeId: prize.id,
+                    dateStr: `${dd}/${mm}/${yyyy}`,
+                    timeStr: `${String(h).padStart(2, '0')}:${min} ${ampm}`,
+                    isoDay: `${yyyy}-${mm}-${dd}`
+                };
+
+                ledger.unshift(record);
+                dbSet(KEYS.LEDGER, ledger);
+                renderLedger();
+
+                winPrizeImg.src = getPrizeImgSrc(prize);
+                winPrizeTitle.textContent = prize.name;
+                winPhoneBadge.textContent = phoneModel;
+                winModal.classList.remove('hidden');
+                winModal.classList.add('flex');
+
+                playWinFanfare();
+                launchConfetti();
+            }
+
+            let confettiParticles = [];
+            let confettiAnimId = null;
+
+            function launchConfetti() {
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+                const colors = ['#66EB00', '#4CD100', '#F0F4F1', '#C0CBC4', '#2F9E00'];
+                confettiParticles = [];
+                for (let i = 0; i < 140; i++) {
+                    confettiParticles.push({
+                        x: confettiCanvas.width / 2 + (Math.random() - 0.5) * 280,
+                        y: confettiCanvas.height * 0.35,
+                        vx: (Math.random() - 0.5) * 16,
+                        vy: (Math.random() - 0.85) * 16,
+                        size: 6 + Math.random() * 7,
+                        color: colors[i % colors.length],
+                        rot: Math.random() * Math.PI * 2,
+                        vRot: (Math.random() - 0.5) * 0.25,
+                        life: 1
+                    });
+                }
+                if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+                function step() {
+                    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    let alive = false;
+                    confettiParticles.forEach(p => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.32;
+                        p.rot += p.vRot;
+                        p.life -= 0.008;
+                        if (p.life > 0 && p.y < confettiCanvas.height + 20) {
+                            alive = true;
+                            confettiCtx.save();
+                            confettiCtx.globalAlpha = Math.max(0, p.life);
+                            confettiCtx.translate(p.x, p.y);
+                            confettiCtx.rotate(p.rot);
+                            confettiCtx.fillStyle = p.color;
+                            confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                            confettiCtx.restore();
+                        }
+                    });
+                    if (alive) confettiAnimId = requestAnimationFrame(step);
+                    else confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                }
+                confettiAnimId = requestAnimationFrame(step);
+            }
+
+            /* ---------------------------------------------------------------
+               10. بوابة الإدارة المخفية (كلمة "الحقوق" + الرمز 71309948)
+               --------------------------------------------------------------- */
+            let enteredPin = '';
+
+            function updatePinDots() {
+                pinDots.forEach((dot, i) => {
+                    dot.className = i < enteredPin.length
+                        ? 'pin-dot w-3.5 h-3.5 rounded-full bg-[#66EB00] border border-[#66EB00] shadow-[0_0_10px_#66EB00] transition-all'
+                        : 'pin-dot w-3.5 h-3.5 rounded-full bg-white/10 border border-[#7E8C83]/60 transition-all';
+                });
+            }
+
+            function openPasscodeModal() {
+                enteredPin = '';
+                pinError.classList.add('hidden');
+                updatePinDots();
+                passcodeModal.classList.remove('hidden');
+                passcodeModal.classList.add('flex');
+            }
+
+            function closePasscodeModal() {
+                passcodeModal.classList.add('hidden');
+                passcodeModal.classList.remove('flex');
+                enteredPin = '';
+                updatePinDots();
+            }
+
+            function verifyPasscode() {
+                if (enteredPin === ADMIN_PASSCODE) {
+                    closePasscodeModal();
+                    openAdminPanel();
+                } else {
+                    playErrorBuzz();
+                    pinError.classList.remove('hidden');
+                    passcodeCard.classList.remove('animate-shake');
+                    void passcodeCard.offsetWidth;
+                    passcodeCard.classList.add('animate-shake');
+                    enteredPin = '';
+                    updatePinDots();
+                }
+            }
+
+            function addPinDigit(d) {
+                if (enteredPin.length >= 8) return;
+                pinError.classList.add('hidden');
+                enteredPin += d;
+                updatePinDots();
+                if (enteredPin.length === 8) {
+                    setTimeout(verifyPasscode, 120);
+                }
+            }
+
+            adminTrigger.addEventListener('click', openPasscodeModal);
+            pinCancel.addEventListener('click', closePasscodeModal);
+            pinSubmit.addEventListener('click', verifyPasscode);
+            pinClear.addEventListener('click', () => { enteredPin = ''; pinError.classList.add('hidden'); updatePinDots(); });
+            pinBack.addEventListener('click', () => { enteredPin = enteredPin.slice(0, -1); pinError.classList.add('hidden'); updatePinDots(); });
+            document.querySelectorAll('.pin-key').forEach(btn => {
+                btn.addEventListener('click', () => addPinDigit(btn.dataset.digit));
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (passcodeModal.classList.contains('hidden')) return;
+                if (e.key >= '0' && e.key <= '9') { e.preventDefault(); addPinDigit(e.key); }
+                else if (e.key === 'Backspace') { e.preventDefault(); enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
+                else if (e.key === 'Enter') { e.preventDefault(); verifyPasscode(); }
+                else if (e.key === 'Escape') { e.preventDefault(); closePasscodeModal(); }
+            });
+
+            /* ---------------------------------------------------------------
+               11. لوحة الإدارة: السجل + الشعار + الجوائز
+               --------------------------------------------------------------- */
+            let toastTimer = null;
+            function showAdminToast(msg) {
+                adminToast.textContent = msg;
+                adminToast.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => adminToast.classList.add('hidden'), 2600);
+            }
+
+            function openAdminPanel() {
+                renderLedger();
+                renderPrizesEditor();
+                applyBranding();
+                adminModal.classList.remove('hidden');
+                adminModal.classList.add('flex');
+            }
+
+            function closeAdminPanel() {
+                adminModal.classList.add('hidden');
+                adminModal.classList.remove('flex');
+                clearConfirmBox.classList.add('hidden');
+                clearStep = 0;
+            }
+
+            btnCloseAdmin.addEventListener('click', closeAdminPanel);
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.tab;
+                    document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                        const active = b.dataset.tab === target;
+                        b.className = active
+                            ? 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#66EB00] text-[#051200] transition whitespace-nowrap flex items-center gap-1.5'
+                            : 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white/5 text-[#C0CBC4] hover:bg-white/10 transition whitespace-nowrap flex items-center gap-1.5';
+                    });
+                    document.querySelectorAll('.admin-panel').forEach(p => {
+                        p.classList.toggle('hidden', p.id !== 'tab-' + target);
+                    });
+                });
+            });
+
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            }
+
+            function renderLedger() {
+                const q = (ledgerSearch.value || '').trim().toLowerCase();
+                const now = new Date();
+                const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+                badgeLedgerCount.textContent = String(ledger.length);
+                statTotal.textContent = String(ledger.length);
+                statToday.textContent = String(ledger.filter(r => r.isoDay === todayIso).length);
+
+                if (ledger.length > 0) {
+                    const counts = {};
+                    ledger.forEach(r => { counts[r.prizeName] = (counts[r.prizeName] || 0) + 1; });
+                    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+                    statTopPrize.textContent = `${top[0]} (${top[1]})`;
+                } else {
+                    statTopPrize.textContent = '—';
+                }
+
+                const filtered = ledger.filter(r =>
+                    !q ||
+                    (r.phone || '').toLowerCase().includes(q) ||
+                    (r.prizeName || '').toLowerCase().includes(q)
+                );
+
+                ledgerTbody.innerHTML = '';
+                if (filtered.length === 0) {
+                    ledgerEmpty.classList.remove('hidden');
+                    ledgerEmpty.textContent = ledger.length === 0 ? 'لا توجد عمليات سحب مسجلة حتى الآن.' : 'لا توجد نتائج مطابقة للبحث.';
+                    return;
+                }
+                ledgerEmpty.classList.add('hidden');
+
+                filtered.forEach((rec, idx) => {
+                    const prizeObj = prizes.find(p => p.id === rec.prizeId || p.name === rec.prizeName);
+                    const thumb = prizeObj ? getPrizeImgSrc(prizeObj) : DEFAULT_PRODUCT_SVGS.holder;
+
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-white/5 transition';
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-3 text-[#7E8C83] font-bold">${filtered.length - idx}</td>
+                        <td class="py-2.5 px-3">
+                            <span class="inline-block px-2.5 py-1 rounded-lg bg-white/10 text-[#F0F4F1] font-black">${escapeHtml(rec.phone)}</span>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[#66EB00]/12 border border-[#66EB00]/35">
+                                <img src="${thumb}" alt="" class="w-6 h-6 rounded-full bg-white object-cover shrink-0">
+                                <span class="text-[#66EB00] font-extrabold text-xs sm:text-sm">${escapeHtml(rec.prizeName)}</span>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-3 whitespace-nowrap text-[#C0CBC4] font-bold">${escapeHtml(rec.dateStr)} — ${escapeHtml(rec.timeStr)}</td>
+                        <td class="py-2.5 px-3 text-center no-print">
+                            <button type="button" data-id="${rec.id}" class="btn-del-rec px-2.5 py-1 rounded-lg bg-white/5 hover:bg-red-500/25 border border-white/10 text-[#7E8C83] hover:text-red-300 text-xs font-bold transition">حذف</button>
+                        </td>
+                    `;
+                    ledgerTbody.appendChild(tr);
+                });
+
+                ledgerTbody.querySelectorAll('.btn-del-rec').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        ledger = ledger.filter(r => String(r.id) !== String(btn.dataset.id));
+                        dbSet(KEYS.LEDGER, ledger);
+                        renderLedger();
+                        showAdminToast('تم حذف السجل بنجاح ✓');
+                    });
+                });
+            }
+
+            ledgerSearch.addEventListener('input', renderLedger);
+
+            btnExportCsv.addEventListener('click', () => {
+                if (ledger.length === 0) { showAdminToast('لا توجد سجلات لتصديرها'); return; }
+                const header = '\uFEFFالرقم,الموبايل المشترى,الجائزة الرابحة,التاريخ,الوقت\n';
+                const rows = ledger.map((r, i) => {
+                    const num = ledger.length - i;
+                    return `${num},"${(r.phone || '').replace(/"/g, '""')}","${(r.prizeName || '').replace(/"/g, '""')}","${r.dateStr || ''}","${r.timeStr || ''}"`;
+                }).join('\n');
+                const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `سجل-أرباح-زين-${new Date().toISOString().slice(0, 10)}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            btnPrintLedger.addEventListener('click', () => window.print());
+
+            let clearStep = 0;
+            btnClearLedger.addEventListener('click', () => {
+                if (ledger.length === 0) return;
+                clearStep = 1;
+                clearConfirmMsg.textContent = 'تأكيد 1/2: هل تريد فعلاً مسح جميع السجلات الدائمة؟';
+                btnConfirmClear.textContent = 'نعم، متابعة';
+                clearConfirmBox.classList.remove('hidden');
+            });
+            btnCancelClear.addEventListener('click', () => { clearConfirmBox.classList.add('hidden'); clearStep = 0; });
+            btnConfirmClear.addEventListener('click', () => {
+                if (clearStep === 1) {
+                    clearStep = 2;
+                    clearConfirmMsg.textContent = 'تأكيد نهائي 2/2: لا يمكن التراجع بعد المسح، هل أنت متأكد؟';
+                    btnConfirmClear.textContent = 'امسح الكل نهائياً';
+                } else {
+                    ledger = [];
+                    dbSet(KEYS.LEDGER, ledger);
+                    clearConfirmBox.classList.add('hidden');
+                    clearStep = 0;
+                    renderLedger();
+                    showAdminToast('تم مسح جميع السجلات ✓');
+                }
+            });
+
+            // تبويب الشعار والخلفية (حفظ عالي الدقة في IndexedDB)
+            inputLogoFile.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                processUploadedImage(file, 1024, (dataUrl) => {
+                    branding.customLogo = dataUrl;
+                    branding.screenBlend = true;
+                    dbSet(KEYS.BRANDING, branding);
+                    applyBranding();
+                    showAdminToast('تم حفظ الشعار بدقة عالية وتفعيل الدمج الشفاف ✓');
+                });
+                e.target.value = '';
+            });
+
+            btnResetLogo.addEventListener('click', () => {
+                branding.customLogo = '';
+                branding.screenBlend = true;
+                dbSet(KEYS.BRANDING, branding);
+                applyBranding();
+                showAdminToast('تمت استعادة شعار زين الافتراضي ✓');
+            });
+
+            btnBlendScreen.addEventListener('click', () => {
+                branding.screenBlend = true;
+                dbSet(KEYS.BRANDING, branding);
+                applyBranding();
+            });
+            btnBlendNormal.addEventListener('click', () => {
+                branding.screenBlend = false;
+                dbSet(KEYS.BRANDING, branding);
+                applyBranding();
+            });
+
+            sliderWmOpacity.addEventListener('input', () => {
+                branding.wmOpacity = Number(sliderWmOpacity.value);
+                dbSet(KEYS.BRANDING, branding);
+                applyBranding();
+            });
+
+            sliderWmSize.addEventListener('input', () => {
+                branding.wmSize = Number(sliderWmSize.value);
+                dbSet(KEYS.BRANDING, branding);
+                applyBranding();
+            });
+
+            // تبويب الجوائز وصور المنتجات
+            function renderPrizesEditor() {
+                prizesEditorGrid.innerHTML = '';
+                prizes.forEach((prize, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3';
+                    card.innerHTML = `
+                        <img src="${getPrizeImgSrc(prize)}" alt="" class="w-14 h-14 rounded-xl bg-white object-contain p-1 shrink-0 border border-[#66EB00]/45">
+                        <div class="flex-1 min-w-0 space-y-2">
+                            <input type="text" value="${escapeHtml(prize.name)}" data-idx="${idx}"
+                                class="prize-name-input w-full px-2.5 py-1.5 rounded-lg bg-black/55 border border-white/15 text-xs font-extrabold text-white focus:outline-none focus:border-[#66EB00]">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <label class="px-2.5 py-1 rounded-lg bg-[#66EB00]/20 hover:bg-[#66EB00]/35 text-[#66EB00] text-[11px] font-extrabold cursor-pointer transition">
+                                    رفع صورة 2K
+                                    <input type="file" accept="image/*" data-idx="${idx}" class="prize-img-input hidden">
+                                </label>
+                                ${prize.customImg ? `<button type="button" data-idx="${idx}" class="btn-reset-one-img px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[#C0CBC4] text-[11px] font-bold transition">الافتراضية</button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                    prizesEditorGrid.appendChild(card);
+                });
+
+                prizesEditorGrid.querySelectorAll('.prize-name-input').forEach(inp => {
+                    inp.addEventListener('input', () => {
+                        const i = Number(inp.dataset.idx);
+                        prizes[i].name = inp.value.trim() || DEFAULT_PRIZES[i].name;
+                        dbSet(KEYS.PRIZES, prizes);
+                        drawWheel();
+                    });
+                });
+
+                prizesEditorGrid.querySelectorAll('.prize-img-input').forEach(inp => {
+                    inp.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+                        const i = Number(inp.dataset.idx);
+                        processUploadedImage(file, 512, (dataUrl) => {
+                            prizes[i].customImg = dataUrl;
+                            dbSet(KEYS.PRIZES, prizes);
+                            preloadPrizeImages(() => {
+                                drawWheel();
+                                renderPrizesEditor();
+                                showAdminToast(`تم تحديث صورة "${prizes[i].name}" بدقة عالية ✓`);
+                            });
+                        });
+                    });
+                });
+
+                prizesEditorGrid.querySelectorAll('.btn-reset-one-img').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const i = Number(btn.dataset.idx);
+                        prizes[i].customImg = '';
+                        dbSet(KEYS.PRIZES, prizes);
+                        preloadPrizeImages(() => {
+                            drawWheel();
+                            renderPrizesEditor();
+                            showAdminToast(`تمت استعادة الصورة الافتراضية لـ "${prizes[i].name}" ✓`);
+                        });
+                    });
+                });
+            }
+
+            btnResetPrizes.addEventListener('click', () => {
+                prizes = DEFAULT_PRIZES.map(p => ({ ...p }));
+                dbSet(KEYS.PRIZES, prizes);
+                preloadPrizeImages(() => {
+                    drawWheel();
+                    renderPrizesEditor();
+                    showAdminToast('تمت استعادة جميع الجوائز والصور الافتراضية ✓');
+                });
+            });
+
+            /* ---------------------------------------------------------------
+               12. أحداث الواجهة الرئيسية
+               --------------------------------------------------------------- */
+            btnSpin.addEventListener('click', startSpin);
+            wheelHubBtn.addEventListener('click', startSpin);
+            wheelCanvas.addEventListener('click', startSpin);
+
+            phoneInput.addEventListener('input', () => {
+                btnClearInput.classList.toggle('hidden', !phoneInput.value);
+                if (phoneInput.value.trim().length >= 2) {
+                    phoneError.classList.add('hidden');
+                    phoneInput.classList.remove('border-red-500', 'shadow-[0_0_16px_rgba(239,68,68,0.45)]');
+                }
+                updateSpinButtonState();
+            });
+
+            phoneInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') startSpin();
+            });
+
+            btnClearInput.addEventListener('click', () => {
+                phoneInput.value = '';
+                btnClearInput.classList.add('hidden');
+                updateSpinButtonState();
+                phoneInput.focus();
+            });
+
+            document.querySelectorAll('.brand-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    phoneInput.value = btn.dataset.brand;
+                    btnClearInput.classList.remove('hidden');
+                    phoneError.classList.add('hidden');
+                    phoneInput.classList.remove('border-red-500', 'shadow-[0_0_16px_rgba(239,68,68,0.45)]');
+                    updateSpinButtonState();
+                    phoneInput.focus();
+                });
+            });
+
+            btnNextCustomer.addEventListener('click', () => {
+                winModal.classList.add('hidden');
+                winModal.classList.remove('flex');
+                phoneInput.value = '';
+                btnClearInput.classList.add('hidden');
+                updateSpinButtonState();
+                phoneInput.focus();
+            });
+
+            btnSound.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                iconSoundOn.classList.toggle('hidden', !soundEnabled);
+                iconSoundOff.classList.toggle('hidden', soundEnabled);
+            });
+
+            btnFullscreen.addEventListener('click', () => {
+                try {
+                    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+                    else document.exitFullscreen();
+                } catch (e) {}
+            });
+
+            /* ---------------------------------------------------------------
+               13. التشغيل الأولي غير المتزامن (تحميل IndexedDB + 2K Canvas)
+               --------------------------------------------------------------- */
+            window.addEventListener('load', async () => {
+                await openIDB();
+
+                const savedPrizes = await dbGet(KEYS.PRIZES, null);
+                if (Array.isArray(savedPrizes) && savedPrizes.length === 10) {
+                    prizes = savedPrizes;
+                }
+
+                const savedLedger = await dbGet(KEYS.LEDGER, []);
+                if (Array.isArray(savedLedger)) {
+                    ledger = savedLedger;
+                }
+
+                const savedBranding = await dbGet(KEYS.BRANDING, null);
+                if (savedBranding && typeof savedBranding === 'object') {
+                    branding = Object.assign(branding, savedBranding);
+                }
+
+                applyBranding();
+                updateSpinButtonState();
+                preloadPrizeImages(() => {
+                    initWheel2KCanvas();
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
